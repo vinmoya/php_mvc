@@ -16,27 +16,26 @@ function e(?string $value): string
 }
 
 /**
- * Prefijo de URL cuando la app no está en la raíz del dominio (ver APP_BASE_PATH en .env).
- * Ej.: /MVC/public  o cadena vacía si el document root ya es la carpeta public/.
+ * Prefijo de URL (subcarpeta). Se detecta solo; o usa APP_BASE_PATH si está en .env.
  */
 function app_url_prefix(): string
 {
-    $base = trim((string) ($_ENV['APP_BASE_PATH'] ?? ''), '/');
-
-    return $base === '' ? '' : '/' . $base;
+    return \App\Core\BasePath::prefix();
 }
 
 /**
- * Enlace interno respetando subcarpeta. Ej.: url_for('/posts/1') → /MVC/public/posts/1
+ * Enlace interno respetando Apache/nginx y subcarpetas.
+ * Ej.: url_for('/posts/1') → /MVC/posts/1 o /posts/1 según cómo se acceda.
  */
 function url_for(string $path = '/'): string
 {
-    $path = '/' . ltrim($path, '/');
-    if ($path !== '/') {
-        $path = rtrim($path, '/') ?: '/';
+    $path = \App\Core\BasePath::normalize($path);
+    $prefix = app_url_prefix();
+    if ($path === '/') {
+        return $prefix === '' ? '/' : $prefix . '/';
     }
 
-    return app_url_prefix() . $path;
+    return $prefix . $path;
 }
 
 /** Genera o reutiliza un token secreto guardado en sesión (para validar formularios POST). */

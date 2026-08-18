@@ -1,0 +1,26 @@
+# Apache: si el sitio se sirve desde /var/www/html/MVC (no desde public/).
+# Requiere: a2enmod rewrite  y  AllowOverride All en este directorio.
+# Nginx ignora este archivo (usa deploy/nginx-mvc.conf).
+
+DirectoryIndex index.php
+
+<IfModule mod_authz_core.c>
+    <FilesMatch "^(\.env|composer\.(json|lock))$">
+        Require all denied
+    </FilesMatch>
+    <FilesMatch "^\.">
+        Require all denied
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Archivos y carpetas reales (css, imágenes, public/…) se sirven tal cual.
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # El resto de URLs (/, /posts/1) pasan por el front controller.
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>

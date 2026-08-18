@@ -9,6 +9,7 @@ Este proyecto está pensado para **estudiantes que se inician**: código comenta
 | Documento | Para qué sirve |
 |-----------|----------------|
 | [**Guía para principiantes**](docs/principiantes.md) | Orden de lectura del código, glosario MVC, árbol de carpetas, errores típicos |
+| [**Diccionario de datos**](docs/diccionario-de-datos.md) | Cada término, carpeta, archivo, clase, variable `.env`, ruta y campo SQL |
 | [**Flujo de una petición**](docs/flujo-de-una-peticion.md) | Qué pasa desde que abres una URL hasta ver HTML (incluye diagrama) |
 | [Guía académica](docs/guia-academica.md) | Proyectos universitarios, ideas de sistemas, checklist del informe |
 
@@ -19,6 +20,7 @@ Este proyecto está pensado para **estudiantes que se inician**: código comenta
 Esta base sirve como **punto de partida** para plataformas y sistemas web en trabajos de grado, prácticas o asignaturas de desarrollo web: puedes explicar arquitectura MVC, capa de datos con PDO y buenas prácticas de seguridad básica en la memoria o defensa oral.
 
 - **Guía detallada** (objetivos de aprendizaje, ideas de sistemas, checklist del informe, integridad académica): [`docs/guia-academica.md`](docs/guia-academica.md).
+- **Diccionario de datos** (términos, archivos, clases, `.env`, tabla `posts`): [`docs/diccionario-de-datos.md`](docs/diccionario-de-datos.md).
 - **Outline sugerido** para memoria / informe: [`docs/plantilla-outline-memoria.md`](docs/plantilla-outline-memoria.md).
 
 ## Requisitos
@@ -49,29 +51,29 @@ Ajusta `DB_*` en `.env` para que coincidan con tu servidor.
 Desde la carpeta `public`:
 
 ```bash
-php -S localhost:8080 -t /var/www/html/MVC/public /var/www/html/MVC/public/index.php
+php -S localhost:8080 -t /var/www/html/MVC/public /var/www/html/MVC/public/router.php
 ```
 
 Abre `http://localhost:8080/`. La ruta de ejemplo con modelo es `/posts/1`.
 
-## Apache
+## Apache y nginx
 
-Configura el virtual host con `DocumentRoot` en `.../MVC/public`. Si no puedes y sirves desde un subdirectorio, edita `public/.htaccess` y define `RewriteBase` acorde (por ejemplo `/MVC/public/`).
+La URL de trabajo en un laboratorio típico (`DocumentRoot` = `/var/www/html`) es:
 
-## Nginx y error 403 en `/MVC/`
+**`http://localhost/MVC/`**
 
-Si al abrir **`http://localhost/MVC/`** ves **403 Forbidden**, es normal: esa carpeta **no** es la pública del proyecto; el `index.php` está en **`MVC/public/`**.
+La app detecta sola la subcarpeta. Guía paso a paso (403, PHP como texto, includes): [`docs/servidores-web.md`](docs/servidores-web.md).
 
-- **Solución rápida:** entra por **`http://localhost/MVC/public/`** y en `.env` pon `APP_BASE_PATH=MVC/public` (y `APP_URL` coherente).
-- **Mejor en serio:** configura nginx con `root` apuntando a **`.../MVC/public`** y deja `APP_BASE_PATH` vacío.
-
-Guía detallada: [`docs/nginx-y-subcarpetas.md`](docs/nginx-y-subcarpetas.md).
+- **Apache:** `deploy/apache-mvc.conf` (AllowOverride) + `.htaccess` en la raíz.
+- **nginx:** `deploy/nginx-mvc.conf` (try_files) y `fastcgi_pass` activo en el bloque PHP.
+- **Sin servidor web:** `php -S localhost:8080 -t public public/router.php`
 
 ## Estructura
 
 | Ruta | Rol |
 |------|-----|
-| `public/index.php` | Front controller (única entrada HTTP) |
+| `index.php` | Entrada en subcarpeta `/MVC/` (Apache y nginx) |
+| `public/index.php` | Front controller (producción: DocumentRoot = `public/`) |
 | `bootstrap/app.php` | Carga `.env`, config, rutas y la aplicación |
 | `routes/web.php` | Definición de rutas |
 | `app/Core` | Router, `Controller`, `Model`, `Database`, `View` |

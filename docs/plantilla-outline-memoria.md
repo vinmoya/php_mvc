@@ -20,6 +20,7 @@
 6. **Diseño**  
    - Arquitectura (diagrama capas: presentación, lógica, datos).  
    - Modelo de datos (ER, normalización breve).  
+   - Diccionario de datos (ver `docs/diccionario-de-datos.md`, sección 7, y amplíalo con tus tablas).  
    - Diseño de interfaces (wireframes o capturas).  
    - Rutas principales (tabla URL → controlador).
 

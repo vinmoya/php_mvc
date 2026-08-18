@@ -15,7 +15,7 @@ Este proyecto usa **PHP moderno** (tipado estricto, clases, espacio de nombres `
 9. **`app/Core/Database.php`** y **`app/Core/Model.php`** — La **M** de MVC (datos con PDO).
 10. **`app/Models/Post.php`** y **`app/Controllers/PostController.php`** — Ejemplo con base de datos.
 
-Después lee **`docs/flujo-de-una-peticion.md`** para ver el recorrido completo en un solo diagrama.
+Después lee **`docs/flujo-de-una-peticion.md`** para el recorrido HTTP, y **`docs/diccionario-de-datos.md`** para el significado de cada archivo y término.
 
 ## Glosario rápido
 
@@ -53,8 +53,9 @@ MVC/
 
 - **Olvidar `composer install`** → falta `vendor/autoload.php` y PHP no encuentra las clases.
 - **No copiar `.env`** → la base de datos no tiene usuario/clave correctos.
-- **Poner `http://localhost/MVC/`** sin pasar por `public/` → **403** con nginx: usa `…/MVC/public/` o configura el `root` en nginx (ver [`docs/nginx-y-subcarpetas.md`](nginx-y-subcarpetas.md)).
-- **Enlaces rotos en subcarpeta:** define `APP_BASE_PATH` en `.env` y usa **`url_for('/ruta')`** en las vistas en lugar de `href="/ruta"`.
+- **403 en `http://localhost/MVC/`:** ya no debería ocurrir (hay `index.php` en la raíz). Si sigue, lee [`servidores-web.md`](servidores-web.md).
+- **Ves el código `<?php` en el navegador:** PHP no se está ejecutando (falta `fastcgi_pass` en nginx o el módulo PHP en Apache). Ver la misma guía.
+- **Enlaces rotos en subcarpeta:** usa **`url_for('/ruta')`** en las vistas, no `href="/ruta"`.
 - **Concatenar variables dentro del SQL** → riesgo de inyección SQL. Usa siempre `prepare` / métodos del modelo.
 - **Imprimir datos del usuario sin `e()`** → riesgo XSS en HTML.
 

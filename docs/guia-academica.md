@@ -2,7 +2,7 @@
 
 Este documento orienta el uso del repositorio como **base técnica** para plataformas y sistemas web en contexto universitario (prácticas, TFG, proyectos de asignatura).
 
-Para **primeros pasos** con el código (orden de lectura, glosario, errores típicos): [`principiantes.md`](principiantes.md) y [`flujo-de-una-peticion.md`](flujo-de-una-peticion.md).
+Para **primeros pasos** con el código: [`principiantes.md`](principiantes.md), [`flujo-de-una-peticion.md`](flujo-de-una-peticion.md) y el **[`diccionario-de-datos.md`](diccionario-de-datos.md)** (términos, archivos y tabla `posts`).
 
 ## Objetivos de aprendizaje que puedes demostrar
 
@@ -32,6 +32,7 @@ Cada idea implica: entidades en BD, CRUD, roles o permisos (si aplica), validaci
 
 - **Diagrama** de capas o secuencia: petición → `public/index.php` → enrutador → controlador → modelo/vista.
 - **Modelo entidad-relación** y breve justificación de tablas y claves.
+- **Diccionario de datos** de cada tabla (campo, tipo, nulo, clave, descripción); el ejemplo de `posts` está en [`diccionario-de-datos.md`](diccionario-de-datos.md) sección 7.
 - **Tabla de rutas** principales (método, URL, controlador, descripción).
 - **Usuarios de prueba** y cómo instalar (sin contraseñas reales en el repo; usa `.env` local).
 - **Limitaciones** conocidas (por ejemplo: sin colas, sin caché, pruebas manuales).
